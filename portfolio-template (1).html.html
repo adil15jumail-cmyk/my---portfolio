@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --rust: #c0392b;
+    --muted: #7a7060;
+    --card: #fffef9;
+    --border: #e0d8c8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* SIDEBAR */
+  .layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 56px 36px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .avatar-ring {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--gold);
+    background: rgba(201,168,76,0.08);
+    margin-bottom: 4px;
+  }
+
+  .sidebar h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+  }
+
+  .sidebar .role {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+
+  .info-block { display: flex; flex-direction: column; gap: 10px; }
+  .info-item { display: flex; flex-direction: column; gap: 2px; }
+  .info-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+  }
+  .info-value {
+    font-size: 14px;
+    color: var(--cream);
+    opacity: 0.9;
+  }
+  .info-value.editable {
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding-bottom: 4px;
+    outline: none;
+    cursor: text;
+  }
+  .info-value.editable:focus { border-color: var(--gold); }
+
+  .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    font-size: 11px;
+    padding: 4px 12px;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 20px;
+    color: var(--gold);
+    background: rgba(201,168,76,0.07);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+  .nav-link {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    text-decoration: none;
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-link:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* MAIN */
+  .main { padding: 60px 56px; display: flex; flex-direction: column; gap: 60px; }
+
+  .section { animation: fadeUp 0.5s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+  .card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    border-radius: 8px 0 0 8px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .card:hover::before { opacity: 1; }
+
+  .cards-grid { display: grid; gap: 16px; }
+  .cards-grid.two { grid-template-columns: 1fr 1fr; }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .card-meta {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .card-body { font-size: 14px; color: #555; }
+
+  .field { margin-bottom: 14px; }
+  .field-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field-value {
+    font-size: 14px;
+    color: var(--ink);
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 6px;
+    outline: none;
+    min-width: 60px;
+    display: inline-block;
+  }
+  .field-value:focus { border-color: var(--gold); }
+
+  /* SEMESTER TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead tr { border-bottom: 2px solid var(--border); }
+  th {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 14px;
+    text-align: left;
+  }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  tbody tr:last-child td { border-bottom: none; }
+  .grade-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+  }
+
+  /* TOOLS */
+  .tools-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tool-badge {
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    background: rgba(0,0,0,0.05);
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* ACHIEVEMENT */
+  .achievement {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .achievement:last-child { border-bottom: none; }
+  .ach-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .ach-title { font-weight: 500; margin-bottom: 4px; }
+  .ach-sub { font-size: 13px; color: var(--muted); }
+
+  /* PRINT */
+  @media print {
+    .layout { grid-template-columns: 260px 1fr; }
+    .sidebar { position: relative; height: auto; }
+    .card:hover { box-shadow: none; }
+  }
+
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: relative; height: auto; }
+    .main { padding: 40px 24px; }
+    .cards-grid.two { grid-template-columns: 1fr; }
+  }
+
+  [contenteditable]:empty::before {
+    content: attr(data-placeholder);
+    color: #bbb;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div>
+      <div class="avatar-ring" id="avatarInitial">H</div>
+    </div>
+
+    <div>
+      <h1 contenteditable="true" data-placeholder="Your Full Name" oninput="updateInitial(this)">H. Adil Jumail</h1>
+      <div class="role">Computer Science · 2026</div>
+    </div>
+
+    <div class="info-block">
+      <div class="info-item">
+        <span class="info-label">Roll Number</span>
+        <span class="info-value editable" contenteditable="true" data-placeholder="e.g. CS2024001">RA2411003050240</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Email</span>
+        <span class="info-value editable" contenteditable="true" data-placeholder="your@email.com"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ceafa4fcfefdf78ebdbca3a7bdbae0abaabbe0a7a0">[email&#160;protected]</a></span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Department</span>
+        <span class="info-value editable" contenteditable="true" data-placeholder="e.g. Computer Science">Computer Science</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="info-label" style="margin-bottom:14px;">Skills</div>
+      <div class="skills-wrap">
+        <span class="skill-tag">Coding</span>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a class="nav-link" href="#academic">Academic</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#certifications">Certifications</a>
+      <a class="nav-link" href="#internship">Internship</a>
+      <a class="nav-link" href="#achievements">Achievements</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- SECTION 2: ACADEMIC -->
+    <section class="section" id="academic">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Academic Details</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">Semester Results</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Semester</th>
+              <th>GPA / CGPA</th>
+              <th>Credits</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td contenteditable="true">Semester I</td>
+              <td contenteditable="true">8.6</td>
+              <td contenteditable="true">24</td>
+              <td><span class="grade-badge">A</span></td>
+            </tr>
+            <tr>
+              <td contenteditable="true">Semester II</td>
+              <td contenteditable="true">9.0</td>
+              <td contenteditable="true">26</td>
+              <td><span class="grade-badge">A+</span></td>
+            </tr>
+            <tr>
+              <td contenteditable="true">Semester III</td>
+              <td contenteditable="true">9.05</td>
+              <td contenteditable="true">24</td>
+              <td><span class="grade-badge">A+</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Courses Completed</div>
+        <div class="cards-grid two" style="margin-top:8px;">
+          <div>
+            <div class="field-label">Course</div>
+            <div contenteditable="true" class="field-value" style="display:block; border-bottom:1px dashed var(--border); padding:6px 0; margin-bottom:8px;" data-placeholder="Course Name">Data Structures & Algorithms</div>
+            <div contenteditable="true" class="field-value" style="display:block; border-bottom:1px dashed var(--border); padding:6px 0; margin-bottom:8px;">Operating Systems</div>
+            <div contenteditable="true" class="field-value" style="display:block; border-bottom:1px dashed var(--border); padding:6px 0; margin-bottom:8px;">Database Management</div>
+            <div contenteditable="true" class="field-value" style="display:block; border-bottom:1px dashed var(--border); padding:6px 0;">Machine Learning</div>
+          </div>
+          <div>
+            <div class="field-label">Course</div>
+            <div contenteditable="true" class="field-value" style="display:block; border-bottom:1px dashed var(--border); padding:6px 0; margin-bottom:8px;">Computer Networks</div>
+            <div contenteditable="true" class="field-value" style="display:block; border-bottom:1px dashed var(--border); padding:6px 0; margin-bottom:8px;">Web Development</div>
+            <div contenteditable="true" class="field-value" style="display:block; border-bottom:1px dashed var(--border); padding:6px 0; margin-bottom:8px;">Software Engineering</div>
+            <div contenteditable="true" class="field-value" style="display:block; border-bottom:1px dashed var(--border); padding:6px 0;">Cloud Computing</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PROJECTS -->
+    <section class="section" id="projects">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Projects</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-meta">Project 01</div>
+          <div class="card-title" contenteditable="true">Smart Attendance System</div>
+          <div class="field">
+            <div class="field-label">Description</div>
+            <div contenteditable="true" class="card-body" style="display:block; padding:8px 0; outline:none; border-bottom:1px dashed var(--border);">A face-recognition-based attendance system that automatically marks student presence using OpenCV and a trained CNN model. Reduced manual effort by 80%.</div>
+          </div>
+          <div class="field-label" style="margin-top:12px;">Tools Used</div>
+          <div class="tools-wrap">
+            <span class="tool-badge" contenteditable="true">Python</span>
+            <span class="tool-badge" contenteditable="true">OpenCV</span>
+            <span class="tool-badge" contenteditable="true">TensorFlow</span>
+            <span class="tool-badge" contenteditable="true">Flask</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-meta">Project 02</div>
+          <div class="card-title" contenteditable="true">E-Commerce Web App</div>
+          <div class="field">
+            <div class="field-label">Description</div>
+            <div contenteditable="true" class="card-body" style="display:block; padding:8px 0; outline:none; border-bottom:1px dashed var(--border);">A full-stack e-commerce platform with product listings, cart management, payment integration, and an admin dashboard for inventory control.</div>
+          </div>
+          <div class="field-label" style="margin-top:12px;">Tools Used</div>
+          <div class="tools-wrap">
+            <span class="tool-badge" contenteditable="true">React</span>
+            <span class="tool-badge" contenteditable="true">Node.js</span>
+            <span class="tool-badge" contenteditable="true">MongoDB</span>
+            <span class="tool-badge" contenteditable="true">Stripe</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-meta">Project 03</div>
+          <div class="card-title" contenteditable="true">Your Project Title</div>
+          <div class="field">
+            <div class="field-label">Description</div>
+            <div contenteditable="true" class="card-body" style="display:block; padding:8px 0; outline:none; border-bottom:1px dashed var(--border);" data-placeholder="Describe your project here...">Click to edit and describe your project...</div>
+          </div>
+          <div class="field-label" style="margin-top:12px;">Tools Used</div>
+          <div class="tools-wrap">
+            <span class="tool-badge" contenteditable="true">Tool 1</span>
+            <span class="tool-badge" contenteditable="true">Tool 2</span>
+            <span class="tool-badge" contenteditable="true">Tool 3</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CERTIFICATIONS -->
+    <section class="section" id="certifications">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Certifications</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="cards-grid two">
+        <div class="card">
+          <div class="field">
+            <div class="field-label">Course Name</div>
+            <div contenteditable="true" class="card-title" style="margin-bottom:16px;">Machine Learning Specialization</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Platform</div>
+            <div contenteditable="true" class="field-value" style="display:block;">Coursera · Stanford</div>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <div class="field-label">Date Completed</div>
+            <div contenteditable="true" class="field-value" style="display:block;">March 2024</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="field">
+            <div class="field-label">Course Name</div>
+            <div contenteditable="true" class="card-title" style="margin-bottom:16px;">AWS Cloud Practitioner</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Platform</div>
+            <div contenteditable="true" class="field-value" style="display:block;">Amazon Web Services</div>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <div class="field-label">Date Completed</div>
+            <div contenteditable="true" class="field-value" style="display:block;">July 2024</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="field">
+            <div class="field-label">Course Name</div>
+            <div contenteditable="true" class="card-title" style="margin-bottom:16px;">Your Certification</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Platform</div>
+            <div contenteditable="true" class="field-value" style="display:block;">Platform Name</div>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <div class="field-label">Date Completed</div>
+            <div contenteditable="true" class="field-value" style="display:block;">Month Year</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="field">
+            <div class="field-label">Course Name</div>
+            <div contenteditable="true" class="card-title" style="margin-bottom:16px;">Your Certification</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Platform</div>
+            <div contenteditable="true" class="field-value" style="display:block;">Platform Name</div>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <div class="field-label">Date Completed</div>
+            <div contenteditable="true" class="field-value" style="display:block;">Month Year</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERNSHIP -->
+    <section class="section" id="internship">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2 class="section-title">Internship</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-meta" contenteditable="true">Software Development Intern</div>
+          <div class="card-title" contenteditable="true">Infosys Limited</div>
+          <div style="display:flex; gap:32px; margin-bottom:16px; font-size:13px; color:var(--muted);">
+            <div>
+              <div class="field-label">Duration</div>
+              <span contenteditable="true">June 2024 – Aug 2024 (3 Months)</span>
+            </div>
+            <div>
+              <div class="field-label">Location</div>
+              <span contenteditable="true">Bangalore, India</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">Work Done</div>
+            <div contenteditable="true" class="card-body" style="display:block; padding:8px 0; outline:none;">
+              Developed REST APIs for an internal HR portal using Spring Boot. Optimized database queries reducing response time by 40%. Collaborated with a team of 5 engineers following Agile methodology and participated in daily standups and sprint planning.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-meta" contenteditable="true">Your Role</div>
+          <div class="card-title" contenteditable="true">Company Name</div>
+          <div style="display:flex; gap:32px; margin-bottom:16px; font-size:13px; color:var(--muted);">
+            <div>
+              <div class="field-label">Duration</div>
+              <span contenteditable="true">Month Year – Month Year</span>
+            </div>
+            <div>
+              <div class="field-label">Location</div>
+              <span contenteditable="true">City, Country</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">Work Done</div>
+            <div contenteditable="true" class="card-body" style="display:block; padding:8px 0; outline:none;">Describe your responsibilities, key contributions, and impact made during the internship...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: ACHIEVEMENTS -->
+    <section class="section" id="achievements">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2 class="section-title">Achievements</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="card">
+        <div class="achievement">
+          <div class="ach-icon">🏆</div>
+          <div>
+            <div class="ach-title" contenteditable="true">1st Place – National Coding Championship</div>
+            <div class="ach-sub" contenteditable="true">Among 2,400+ participants · IIT Delhi · December 2023</div>
+          </div>
+        </div>
+        <div class="achievement">
+          <div class="ach-icon">🥈</div>
+          <div>
+            <div class="ach-title" contenteditable="true">Runner-Up – Smart India Hackathon</div>
+            <div class="ach-sub" contenteditable="true">Built an AI-powered crop disease detection system · August 2023</div>
+          </div>
+        </div>
+        <div class="achievement">
+          <div class="ach-icon">🎖️</div>
+          <div>
+            <div class="ach-title" contenteditable="true">University Merit Scholarship</div>
+            <div class="ach-sub" contenteditable="true">Awarded for academic excellence for 3 consecutive semesters · 2022–2024</div>
+          </div>
+        </div>
+        <div class="achievement">
+          <div class="ach-icon">⭐</div>
+          <div>
+            <div class="ach-title" contenteditable="true">Your Achievement</div>
+            <div class="ach-sub" contenteditable="true">Event / Competition name · Date</div>
+          </div>
+        </div>
+   
